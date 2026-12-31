@@ -284,7 +284,7 @@ body[data-phase="letter"] .sky-letter {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(14px, 3vw, 44px);
+  gap: clamp(6px, 2vw, 30px);
   pointer-events: none;
 }
 
@@ -319,7 +319,7 @@ body[data-phase="letter"] .sky-letter {
 }
 
 .cinna-svg {
-  width: clamp(140px, 21vw, 200px);
+  width: clamp(132px, 17vw, 192px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
@@ -327,11 +327,19 @@ body[data-phase="letter"] .sky-letter {
 }
 
 .chiikawa-svg {
-  width: clamp(118px, 17vw, 166px);
+  width: clamp(104px, 13.5vw, 154px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
   animation: idle-bob 3.2s ease-in-out infinite 0.55s;
+}
+
+.usagi-svg {
+  width: clamp(104px, 13.5vw, 154px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
+  animation: idle-bob 2.9s ease-in-out infinite 0.9s;
 }
 
 @keyframes idle-bob {
@@ -371,6 +379,26 @@ body[data-phase="letter"] .sky-letter {
   transform-origin: bottom center;
 }
 
+.usagi-svg .ear-left {
+  transform-origin: 72px 92px;
+  animation: usagi-ear-left 3.6s ease-in-out infinite;
+}
+.usagi-svg .ear-right {
+  transform-origin: 108px 92px;
+  animation: usagi-ear-right 3.6s ease-in-out infinite 0.1s;
+}
+
+@keyframes usagi-ear-left {
+  0%, 78%, 100% { transform: rotate(0deg); }
+  85% { transform: rotate(-9deg); }
+  92% { transform: rotate(5deg); }
+}
+@keyframes usagi-ear-right {
+  0%, 78%, 100% { transform: rotate(0deg); }
+  85% { transform: rotate(9deg); }
+  92% { transform: rotate(-5deg); }
+}
+
 /* Eye blinking */
 .eye-blink {
   transform-box: fill-box;
@@ -379,6 +407,9 @@ body[data-phase="letter"] .sky-letter {
 }
 .chiikawa-svg .eye-blink {
   animation-delay: 1.7s;
+}
+.usagi-svg .eye-blink {
+  animation-delay: 0.9s;
 }
 
 @keyframes char-blink {
@@ -417,6 +448,9 @@ body.chaos-active .char-svg {
 }
 body.chaos-active .chiikawa-svg {
   animation-delay: 0.12s !important;
+}
+body.chaos-active .usagi-svg {
+  animation-delay: 0.22s !important;
 }
 
 @keyframes chaos-bounce {
@@ -462,6 +496,22 @@ body.sparklers-on .sparkler-arm-chii .sparkler-glow {
   }
 }
 
+.sparkler-arm-usagi .sparkler-glow {
+  transform: translate(154px, 122px);
+}
+body.sparklers-on .sparkler-arm-usagi .sparkler-glow {
+  animation: sparkler-pop-usagi 0.36s ease-in-out infinite alternate 0.2s;
+}
+
+@keyframes sparkler-pop-usagi {
+  0% {
+    transform: translate(154px, 122px) scale(0.84) rotate(-8deg);
+  }
+  100% {
+    transform: translate(154px, 122px) scale(1.22) rotate(12deg);
+  }
+}
+
 /* Character Speech Bubbles */
 .speech-bubble {
   position: absolute;
@@ -491,6 +541,10 @@ body.sparklers-on .sparkler-arm-chii .sparkler-glow {
   box-shadow: 0 8px 20px rgba(25, 10, 56, 0.25), 0 0 0 2.5px #7fd4ff;
 }
 
+#bubble-usagi {
+  box-shadow: 0 8px 20px rgba(25, 10, 56, 0.25), 0 0 0 2.5px #ffe066;
+}
+
 .speech-bubble::after {
   content: "";
   position: absolute;
@@ -503,6 +557,10 @@ body.sparklers-on .sparkler-arm-chii .sparkler-glow {
 
 #bubble-chiikawa::after {
   border-top-color: #7fd4ff;
+}
+
+#bubble-usagi::after {
+  border-top-color: #ffe066;
 }
 
 .speech-bubble.is-visible {
@@ -1531,16 +1589,27 @@ body.sparklers-on .sparkler-arm-chii .sparkler-glow {
   }
 
   .characters-row {
-    bottom: 24px;
-    gap: 8px;
+    bottom: 22px;
+    gap: 2px;
+    width: 100%;
+    max-width: 390px;
+    padding: 0 6px;
   }
 
   .cinna-svg {
-    width: 148px;
+    width: 132px;
   }
 
   .chiikawa-svg {
-    width: 124px;
+    width: 104px;
+  }
+
+  .usagi-svg {
+    width: 104px;
+  }
+
+  #bubble-usagi.is-visible {
+    transform: translate(-58%, -4px) scale(1);
   }
 
   .speech-bubble {

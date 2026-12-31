@@ -50,8 +50,10 @@
 
   const btnCinna = document.getElementById("char-cinnamoroll");
   const btnChii = document.getElementById("char-chiikawa");
+  const btnUsagi = document.getElementById("char-usagi");
   const bubbleCinna = document.getElementById("bubble-cinnamoroll");
   const bubbleChii = document.getElementById("bubble-chiikawa");
+  const bubbleUsagi = document.getElementById("bubble-usagi");
 
   // State
   let currentPhase = "opening";
@@ -65,6 +67,7 @@
   let chaosResetTimer = null;
   let cinnaLineIdx = 0;
   let chiiLineIdx = 0;
+  let usagiLineIdx = 0;
   let chaosLineIdx = 0;
   const charBubbleTimers = {};
 
@@ -170,8 +173,9 @@
     const rect = btn.getBoundingClientRect();
     scene.spawnMiniSparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.36, color, 16);
 
-    const idx = key === "cinna" ? cinnaLineIdx++ : chiiLineIdx++;
-    const line = lines[idx % lines.length] || "Happy 2027! ✨";
+    const idx =
+      key === "cinna" ? cinnaLineIdx++ : key === "chii" ? chiiLineIdx++ : usagiLineIdx++;
+    const line = lines[idx % lines.length] || (key === "usagi" ? "UNA!!" : "Happy 2027! ✨");
     bubbleEl.textContent = t(line);
     bubbleEl.classList.add("is-visible");
 
@@ -182,16 +186,20 @@
     }, 2100);
   }
 
-  function makeBothCheer(cinnaMsg, chiiMsg) {
+  function makeBothCheer(cinnaMsg, chiiMsg, usagiMsg = "UNA!!") {
     bubbleCinna.textContent = cinnaMsg;
     bubbleChii.textContent = chiiMsg;
+    bubbleUsagi.textContent = usagiMsg;
     bubbleCinna.classList.add("is-visible");
     bubbleChii.classList.add("is-visible");
+    bubbleUsagi.classList.add("is-visible");
     btnCinna.classList.add("is-jumping", "is-happy");
     btnChii.classList.add("is-jumping", "is-happy");
+    btnUsagi.classList.add("is-jumping", "is-happy");
 
     clearTimeout(charBubbleTimers.cinna);
     clearTimeout(charBubbleTimers.chii);
+    clearTimeout(charBubbleTimers.usagi);
     charBubbleTimers.cinna = setTimeout(() => {
       btnCinna.classList.remove("is-happy", "is-jumping");
       bubbleCinna.classList.remove("is-visible");
@@ -199,6 +207,10 @@
     charBubbleTimers.chii = setTimeout(() => {
       btnChii.classList.remove("is-happy", "is-jumping");
       bubbleChii.classList.remove("is-visible");
+    }, 1900);
+    charBubbleTimers.usagi = setTimeout(() => {
+      btnUsagi.classList.remove("is-happy", "is-jumping");
+      bubbleUsagi.classList.remove("is-visible");
     }, 1900);
   }
 
@@ -212,6 +224,12 @@
     e.stopPropagation();
     const lines = cfg.characterLines?.chiikawa || ["YAAA! 🩷"];
     triggerCharacter("chii", btnChii, bubbleChii, lines, "#ff8fd4");
+  });
+
+  btnUsagi.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const lines = cfg.characterLines?.usagi || ["UNA!!"];
+    triggerCharacter("usagi", btnUsagi, bubbleUsagi, lines, "#ffe066");
   });
 
   /* ---------------- Stage 1: Opening Wish Lanterns ---------------- */
@@ -260,11 +278,11 @@
 
         releasedCount++;
         if (releasedCount === 1) {
-          makeBothCheer("Ooh, shiny! ✨", "Up up up! 🫧");
+          makeBothCheer("Ooh, shiny! ✨", "Up up up! 🫧", "Una! ✨");
         } else if (releasedCount === 2) {
-          makeBothCheer("One more left! 💙", "Go go go! 🩷");
+          makeBothCheer("One more left! 💙", "Go go go! 🩷", "UNA!! 🫧");
         } else if (releasedCount >= items.length) {
-          makeBothCheer("All three! ✨", "Waaahhh!! 🎆");
+          makeBothCheer("All three! ✨", "Waaahhh!! 🎆", "UNAAAA!! 🎆");
           skySubprompt.textContent = "Get ready...";
           setTimeout(() => {
             if (currentPhase === "opening") openFakeout();
@@ -402,7 +420,7 @@
     btnOpenLetter.classList.toggle("hidden", !letterUnlocked);
 
     scene.launch2027Formation();
-    makeBothCheer("HAPPY 2027!! 💙", "YAAAA!! 🎆🩷");
+    makeBothCheer("HAPPY 2027!! 💙", "YAAAA!! 🎆🩷", "UNAAAA!! 🎆");
 
     // Reveal the "Open Your Letter" button after 4 seconds (or 3 taps)
     clearTimeout(letterRevealTimer);
@@ -457,7 +475,7 @@
 
     const banners = cfg.chaosBanners || ["HAPPY 2027!! 🎉"];
     showToast(banners[chaosLineIdx++ % banners.length], 3400);
-    makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆");
+    makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆", "UNA UNA UNAAA!! 💥");
 
     clearTimeout(chaosResetTimer);
     chaosResetTimer = setTimeout(() => {
