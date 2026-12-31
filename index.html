@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Happy 2027, Bestie! 🫧🎆</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-phase="opening">
+    <div id="app">
+      <!-- 1. Multi-phase sky gradient backdrop -->
+      <div id="sky-backdrop" aria-hidden="true">
+        <div class="sky-layer sky-opening"></div>
+        <div class="sky-layer sky-night"></div>
+        <div class="sky-layer sky-letter"></div>
+        <div class="sky-aurora"></div>
+      </div>
+
+      <!-- 2. Full-screen animated canvas: stars, clouds, bubbles, fireflies, lanterns, fireworks, confetti -->
+      <canvas id="scene-canvas" aria-label="Interactive New Year night sky"></canvas>
+
+      <!-- 3. Layered pine tree & rolling hill silhouettes -->
+      <div id="pine-horizon" aria-hidden="true">
+        <svg
+          class="pine-svg"
+          viewBox="0 0 1440 280"
+          preserveAspectRatio="xMidYMax slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="farHillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3c2f6e" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#22194a" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="midHillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a2055" />
+              <stop offset="100%" stop-color="#171138" />
+            </linearGradient>
+            <linearGradient id="rimGlowGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7fd4ff" stop-opacity="0.45" />
+              <stop offset="50%" stop-color="#ff99dc" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#7fd4ff" stop-opacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          <!-- Far soft rolling hill -->
+          <path
+            d="M0,175 Q220,120 460,158 T980,148 T1440,165 L1440,280 L0,280 Z"
+            fill="url(#farHillGrad)"
+          />
+          <path
+            d="M0,175 Q220,120 460,158 T980,148 T1440,165"
+            fill="none"
+            stroke="url(#rimGlowGrad)"
+            stroke-width="2"
+            opacity="0.55"
+          />
+
+          <!-- Distant pine silhouettes (left cluster) -->
+          <g fill="#261d4e" opacity="0.88">
+            <polygon points="48,186 64,126 80,186" />
+            <polygon points="52,162 64,116 76,162" />
+            <polygon points="95,188 117,110 139,188" />
+            <polygon points="101,158 117,98 133,158" />
+            <polygon points="154,190 170,136 186,190" />
+            <polygon points="212,188 230,124 248,188" />
+            <polygon points="268,188 286,138 304,188" />
+            <polygon points="348,192 365,146 382,192" />
+            <!-- Soft center-left pines visible on mobile -->
+            <polygon points="445,190 468,118 491,190" />
+            <polygon points="452,158 468,104 484,158" />
+            <polygon points="512,192 530,136 548,192" />
+            <polygon points="576,194 590,148 604,194" />
+          </g>
+
+          <!-- Distant pine silhouettes (right cluster) -->
+          <g fill="#261d4e" opacity="0.88">
+            <!-- Soft center-right pines visible on mobile -->
+            <polygon points="838,194 854,146 870,194" />
+            <polygon points="894,192 914,128 934,192" />
+            <polygon points="900,162 914,114 928,162" />
+            <polygon points="958,190 982,116 1006,190" />
+            <polygon points="965,158 982,102 999,158" />
+            <polygon points="1048,190 1068,136 1088,190" />
+            <polygon points="1116,188 1136,122 1156,188" />
+            <polygon points="1122,158 1136,108 1150,158" />
+            <polygon points="1192,190 1212,130 1232,190" />
+            <polygon points="1256,186 1280,104 1304,186" />
+            <polygon points="1263,152 1280,90 1297,152" />
+            <polygon points="1332,188 1352,126 1372,188" />
+            <polygon points="1384,188 1404,138 1424,188" />
+          </g>
+
+          <!-- Mid ridge -->
+          <path
+            d="M0,206 Q280,164 560,192 T1120,180 T1440,202 L1440,280 L0,280 Z"
+            fill="url(#midHillGrad)"
+          />
+
+          <!-- Closer pine silhouettes framing both sides -->
+          <g fill="#181239">
+            <!-- Left edge -->
+            <polygon points="-10,235 22,135 54,235" />
+            <polygon points="0,192 22,116 44,192" />
+            <polygon points="62,232 88,150 114,232" />
+            <polygon points="70,196 88,134 106,196" />
+            <polygon points="128,232 152,162 176,232" />
+            <polygon points="196,232 214,174 232,232" />
+            <!-- Right edge -->
+            <polygon points="1202,232 1222,170 1242,232" />
+            <polygon points="1264,232 1288,156 1312,232" />
+            <polygon points="1272,194 1288,140 1304,194" />
+            <polygon points="1328,234 1358,144 1388,234" />
+            <polygon points="1338,192 1358,122 1378,192" />
+            <polygon points="1394,238 1426,136 1458,238" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 4. Foreground hillside stage with Cinnamoroll & Chiikawa -->
+      <div id="hillside-stage">
+        <div class="hillside-ground" aria-hidden="true"></div>
+        <div class="hillside-rim" aria-hidden="true"></div>
+
+        <!-- Tiny pastel fairy flowers on the hill -->
+        <div class="hill-dots" aria-hidden="true">
+          <span class="hill-flower f1"></span>
+          <span class="hill-flower f2"></span>
+          <span class="hill-flower f3"></span>
+          <span class="hill-flower f4"></span>
+          <span class="hill-flower f5"></span>
+          <span class="hill-flower f6"></span>
+        </div>
+
+        <div class="characters-row">
+          <!-- CINNAMOROLL -->
+          <div class="character-wrap" id="wrap-cinnamoroll">
+            <div class="speech-bubble" id="bubble-cinnamoroll" role="status" aria-live="polite"></div>
+            <button
+              type="button"
+              class="character-btn"
+              id="char-cinnamoroll"
+              aria-label="Tap Cinnamoroll"
+            >
+              <svg
+                class="char-svg cinna-svg"
+                viewBox="0 0 220 175"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="cinnaSparkGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffdf0" />
+                    <stop offset="35%" stop-color="#ffe066" stop-opacity="0.9" />
+                    <stop offset="70%" stop-color="#ff7ad9" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#ff7ad9" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft ground shadow -->
+                <ellipse cx="110" cy="157" rx="46" ry="9" fill="#0d0826" opacity="0.42" />
+
+                <!-- Cinnamon-roll curled tail -->
+                <g class="cinna-tail">
+                  <circle cx="151" cy="133" r="14" fill="#ffffff" stroke="#6b557a" stroke-width="3.2" />
+                  <path
+                    d="M150,126 C158,126 160,137 152,139 C146,140 144,132 150,131 C153,131 154,135 151,135"
+                    fill="none"
+                    stroke="#9c82ad"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- Left iconic long floppy ear -->
+                <g class="ear-left">
+                  <path
+                    d="M78,86 C52,81 18,86 11,103 C5,117 21,130 43,125 C61,121 73,108 82,99 Z"
+                    fill="#ffffff"
+                    stroke="#6b557a"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M68,94 C49,92 26,96 20,106"
+                    fill="none"
+                    stroke="#f3eaff"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    opacity="0.85"
+                  />
+                </g>
+
+                <!-- Right iconic long floppy ear -->
+                <g class="ear-right">
+                  <path
+                    d="M142,86 C168,81 202,86 209,103 C215,117 199,130 177,125 C159,121 147,108 138,99 Z"
+                    fill="#ffffff"
+                    stroke="#6b557a"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M152,94 C171,92 194,96 200,106"
+                    fill="none"
+                    stroke="#f3eaff"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    opacity="0.85"
+                  />
+                </g>
+
+                <!-- Plump rounded body -->
+                <ellipse
+                  cx="110"
+                  cy="134"
+                  rx="36"
+                  ry="23"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3.5"
+                />
+                <!-- Tiny stubby feet -->
+                <ellipse cx="94" cy="153" rx="11" ry="6.5" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+                <ellipse cx="126" cy="153" rx="11" ry="6.5" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+
+                <!-- Bubble-pink & white striped scarf -->
+                <g>
+                  <!-- Scarf tail draping down -->
+                  <path
+                    d="M124,119 C130,127 132,140 127,148 L140,145 C143,136 141,124 134,116 Z"
+                    fill="#ff8fd4"
+                    stroke="#6b557a"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M128,131 L140,128" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M129,140 L141,137" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+                  <!-- Main scarf wrap -->
+                  <path
+                    d="M78,113 Q110,129 142,113 Q146,120 140,127 Q110,140 80,127 Q74,120 78,113 Z"
+                    fill="#ff8fd4"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M90,120 L89,129" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M107,124 L107,133" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M124,121 L125,130" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Left arm + sparkler stick -->
+                <g class="sparkler-arm-cinna">
+                  <line x1="78" y1="128" x2="54" y2="95" stroke="#8a7a9e" stroke-width="2.6" stroke-linecap="round" />
+                  <g class="sparkler-glow" transform="translate(54, 95)">
+                    <circle r="22" fill="url(#cinnaSparkGlow)" />
+                    <path
+                      d="M0,-12 L2,-2 L12,0 L2,2 L0,12 L-2,2 L-12,0 L-2,-2 Z"
+                      fill="#fffef2"
+                    />
+                    <circle cx="-8" cy="-9" r="2.2" fill="#7fd4ff" />
+                    <circle cx="9" cy="-7" r="2" fill="#ff8fd4" />
+                    <circle cx="7" cy="8" r="1.8" fill="#ffe066" />
+                  </g>
+                  <ellipse
+                    cx="78"
+                    cy="128"
+                    rx="10"
+                    ry="7"
+                    transform="rotate(-24 78 128)"
+                    fill="#ffffff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                  />
+                </g>
+
+                <!-- Right stubby arm -->
+                <ellipse
+                  cx="142"
+                  cy="128"
+                  rx="10"
+                  ry="7"
+                  transform="rotate(24 142 128)"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3"
+                />
+
+                <!-- Classic wide chubby Cinnamoroll head -->
+                <ellipse
+                  cx="110"
+                  cy="89"
+                  rx="45"
+                  ry="33"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3.5"
+                />
+
+                <!-- Rosy pink oval cheeks -->
+                <ellipse cx="83" cy="98" rx="9" ry="5.2" fill="#ffa3da" opacity="0.88" />
+                <ellipse cx="137" cy="98" rx="9" ry="5.2" fill="#ffa3da" opacity="0.88" />
+
+                <!-- Normal blinking sky-blue oval eyes -->
+                <g class="eyes-normal">
+                  <g class="eye-blink">
+                    <ellipse cx="92" cy="90" rx="5.2" ry="6.5" fill="#46b6ff" />
+                    <circle cx="90.5" cy="87.8" r="2.1" fill="#ffffff" />
+                  </g>
+                  <g class="eye-blink">
+                    <ellipse cx="128" cy="90" rx="5.2" ry="6.5" fill="#46b6ff" />
+                    <circle cx="126.5" cy="87.8" r="2.1" fill="#ffffff" />
+                  </g>
+                </g>
+
+                <!-- Happy ^ ^ eyes when tapped -->
+                <g class="eyes-happy">
+                  <path
+                    d="M86,91 Q92,83 98,91"
+                    fill="none"
+                    stroke="#389fe6"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M122,91 Q128,83 134,91"
+                    fill="none"
+                    stroke="#389fe6"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- Tiny cute ω smile -->
+                <path
+                  d="M104,95 Q107,99 110,95 Q113,99 116,95"
+                  fill="none"
+                  stroke="#6b557a"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Tilted sky-blue & bubble-pink 2027 party hat -->
+                <g transform="translate(106, 57) rotate(-11)">
+                  <polygon
+                    points="-21,6 0,-36 21,6"
+                    fill="#7fd4ff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Pink diagonal stripe -->
+                  <path d="M-12,-10 L10,-16" stroke="#ff8fd4" stroke-width="5" stroke-linecap="round" />
+                  <path d="M-16,1 L16,-2" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+                  <text
+                    x="0"
+                    y="-3"
+                    text-anchor="middle"
+                    fill="#3a2a5e"
+                    font-family="Fredoka, sans-serif"
+                    font-weight="700"
+                    font-size="9.5"
+                  >
+                    2027
+                  </text>
+                  <!-- Fluffy pink pom-pom -->
+                  <circle cx="0" cy="-38" r="6.5" fill="#ff9bd8" stroke="#6b557a" stroke-width="2.6" />
+                </g>
+              </svg>
+            </button>
+          </div>
+
+          <!-- CHIIKAWA -->
+          <div class="character-wrap" id="wrap-chiikawa">
+            <div class="speech-bubble" id="bubble-chiikawa" role="status" aria-live="polite"></div>
+            <button
+              type="button"
+              class="character-btn"
+              id="char-chiikawa"
+              aria-label="Tap Chiikawa"
+            >
+              <svg
+                class="char-svg chiikawa-svg"
+                viewBox="0 0 180 175"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="chiiSparkGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffdf0" />
+                    <stop offset="35%" stop-color="#7fd4ff" stop-opacity="0.9" />
+                    <stop offset="70%" stop-color="#ff8fd4" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#ff8fd4" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft ground shadow -->
+                <ellipse cx="90" cy="157" rx="40" ry="8.5" fill="#0d0826" opacity="0.42" />
+
+                <!-- Small round ears on top -->
+                <g class="ear-left">
+                  <circle cx="62" cy="64" r="12" fill="#ffffff" stroke="#6b557a" stroke-width="3.5" />
+                </g>
+                <g class="ear-right">
+                  <circle cx="118" cy="64" r="12" fill="#ffffff" stroke="#6b557a" stroke-width="3.5" />
+                </g>
+
+                <!-- Tiny stubby feet -->
+                <ellipse cx="75" cy="153" rx="10" ry="6.2" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+                <ellipse cx="105" cy="153" rx="10" ry="6.2" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+
+                <!-- Iconic plump potato/mochi body+head silhouette -->
+                <path
+                  d="M90,56 C125,56 142,81 140,113 C139,140 124,151 90,151 C56,151 41,140 40,113 C38,81 55,56 90,56 Z"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3.5"
+                />
+
+                <!-- Sky-blue & cream striped scarf -->
+                <g>
+                  <!-- Scarf tail -->
+                  <path
+                    d="M54,117 C48,125 46,138 51,146 L39,143 C36,134 39,122 45,114 Z"
+                    fill="#7fd4ff"
+                    stroke="#6b557a"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M40,129 L51,126" stroke="#fff8fd" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M40,138 L50,135" stroke="#fff8fd" stroke-width="3.2" stroke-linecap="round" />
+                  <!-- Main wrap -->
+                  <path
+                    d="M50,112 Q90,126 130,112 Q134,119 129,126 Q90,138 51,126 Q46,119 50,112 Z"
+                    fill="#7fd4ff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M67,118 L66,127" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M88,122 L88,131" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M109,119 L110,128" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Left stubby arm -->
+                <ellipse
+                  cx="51"
+                  cy="128"
+                  rx="9.5"
+                  ry="7"
+                  transform="rotate(-18 51 128)"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3"
+                />
+
+                <!-- Right stubby arm + sparkler stick -->
+                <g class="sparkler-arm-chii">
+                  <line x1="129" y1="128" x2="152" y2="94" stroke="#8a7a9e" stroke-width="2.6" stroke-linecap="round" />
+                  <g class="sparkler-glow" transform="translate(152, 94)">
+                    <circle r="22" fill="url(#chiiSparkGlow)" />
+                    <path
+                      d="M0,-12 L2,-2 L12,0 L2,2 L0,12 L-2,2 L-12,0 L-2,-2 Z"
+                      fill="#fffef2"
+                    />
+                    <circle cx="8" cy="-9" r="2.2" fill="#ff8fd4" />
+                    <circle cx="-9" cy="-6" r="2" fill="#ffe066" />
+                    <circle cx="-6" cy="8" r="1.8" fill="#7fd4ff" />
+                  </g>
+                  <ellipse
+                    cx="129"
+                    cy="128"
+                    rx="9.5"
+                    ry="7"
+                    transform="rotate(20 129 128)"
+                    fill="#ffffff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                  />
+                </g>
+
+                <!-- Tiny cute eyebrows -->
+                <path d="M68,78 Q73,75 78,78" fill="none" stroke="#6b557a" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M102,78 Q107,75 112,78" fill="none" stroke="#6b557a" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Rosy oval blush cheeks with cute soft stripes -->
+                <ellipse cx="64" cy="99" rx="9" ry="5.5" fill="#ff9bd3" opacity="0.88" />
+                <ellipse cx="116" cy="99" rx="9" ry="5.5" fill="#ff9bd3" opacity="0.88" />
+
+                <!-- Normal blinking sparkly dark Chiikawa eyes -->
+                <g class="eyes-normal">
+                  <g class="eye-blink">
+                    <circle cx="74" cy="91" r="6.2" fill="#3a2a47" />
+                    <circle cx="72" cy="88.6" r="2.4" fill="#ffffff" />
+                    <circle cx="76" cy="93.2" r="1.1" fill="#ffc8ea" />
+                  </g>
+                  <g class="eye-blink">
+                    <circle cx="106" cy="91" r="6.2" fill="#3a2a47" />
+                    <circle cx="104" cy="88.6" r="2.4" fill="#ffffff" />
+                    <circle cx="108" cy="93.2" r="1.1" fill="#ffc8ea" />
+                  </g>
+                </g>
+
+                <!-- Happy ^ ^ eyes when tapped -->
+                <g class="eyes-happy">
+                  <path
+                    d="M67,92 Q74,83 81,92"
+                    fill="none"
+                    stroke="#3a2a47"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M99,92 Q106,83 113,92"
+                    fill="none"
+                    stroke="#3a2a47"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- Classic tiny Chiikawa mouth -->
+                <path
+                  d="M84,96 Q87,100 90,96 Q93,100 96,96"
+                  fill="none"
+                  stroke="#6b557a"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Tilted bubble-pink & gold 2027 party hat -->
+                <g transform="translate(95, 57) rotate(12)">
+                  <polygon
+                    points="-20,6 0,-35 20,6"
+                    fill="#ff8fd4"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M-11,-10 L10,-16" stroke="#ffe066" stroke-width="4.8" stroke-linecap="round" />
+                  <path d="M-15,1 L15,-2" stroke="#bceaff" stroke-width="3.2" stroke-linecap="round" opacity="0.95" />
+                  <text
+                    x="0"
+                    y="-3"
+                    text-anchor="middle"
+                    fill="#3a2a5e"
+                    font-family="Fredoka, sans-serif"
+                    font-weight="700"
+                    font-size="9.5"
+                  >
+                    2027
+                  </text>
+                  <!-- Fluffy gold/cream pom-pom -->
+                  <circle cx="0" cy="-37" r="6.2" fill="#ffe066" stroke="#6b557a" stroke-width="2.6" />
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Opening phase: 3 interactive wish lanterns -->
+      <div id="wish-lanterns-layer" aria-label="Wish lanterns"></div>
+
+      <!-- 6. Top HUD prompts, toast, and compact controls -->
+      <header id="hud-top">
+        <div class="hud-center">
+          <h1 id="sky-prompt"></h1>
+          <p id="sky-subprompt"></p>
+          <div id="toast-banner" role="status" aria-live="polite"></div>
+        </div>
+        <div class="hud-right">
+          <button
+            type="button"
+            id="btn-reopen-letter"
+            class="glass-pill hidden"
+            aria-label="Reopen letter"
+          >
+            💌 Letter
+          </button>
+          <button
+            type="button"
+            id="btn-replay-top"
+            class="glass-pill hidden"
+            aria-label="Replay experience"
+          >
+            ↺ Replay
+          </button>
+          <button
+            type="button"
+            id="btn-sound"
+            class="glass-pill icon-pill"
+            aria-label="Toggle sound"
+            title="Toggle sound"
+          >
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- 7. Fireworks phase action pills -->
+      <div id="fireworks-controls" class="hidden">
+        <button type="button" id="btn-chaos" class="action-pill chaos-pill">
+          ⚡ CHAOS MODE
+        </button>
+        <button type="button" id="btn-open-letter" class="action-pill letter-pill hidden">
+          💌 Open Your Letter
+        </button>
+      </div>
+
+      <!-- 8. Playful fake-out modal -->
+      <div id="fakeout-overlay" class="overlay" aria-hidden="true">
+        <div class="fakeout-card" role="dialog" aria-modal="true" aria-labelledby="fakeout-title">
+          <div class="fakeout-stickers" aria-hidden="true">🫧 ✨ 🎆</div>
+          <h2 id="fakeout-title"></h2>
+          <p id="fakeout-subtitle"></p>
+          <div class="fakeout-actions">
+            <button type="button" id="btn-ready-yes" class="action-pill yes-pill"></button>
+            <button type="button" id="btn-ready-no" class="action-pill no-pill"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Countdown overlay -->
+      <div id="countdown-overlay" class="overlay" aria-hidden="true">
+        <div id="countdown-num" aria-live="assertive">5</div>
+      </div>
+
+      <!-- 10. Lantern & bubble-delivered envelope overlay -->
+      <div id="envelope-overlay" class="overlay" aria-hidden="true">
+        <div class="envelope-delivery" id="envelope-delivery">
+          <!-- Floating lantern carrying the envelope -->
+          <div class="delivery-lantern" aria-hidden="true">
+            <div class="dl-aura"></div>
+            <div class="dl-body">
+              <div class="dl-core"></div>
+            </div>
+            <div class="dl-rim"></div>
+          </div>
+
+          <!-- Two flanking pastel bubbles -->
+          <div class="delivery-bubble db-left" aria-hidden="true"></div>
+          <div class="delivery-bubble db-right" aria-hidden="true"></div>
+
+          <!-- Delicate glowing string -->
+          <div class="delivery-string" aria-hidden="true"></div>
+
+          <!-- Clickable sealed envelope -->
+          <button
+            type="button"
+            id="envelope-box"
+            class="envelope-box"
+            aria-label="Open your New Year letter"
+          >
+            <div class="env-back"></div>
+            <div class="env-letter-peek"></div>
+            <div class="env-front-left"></div>
+            <div class="env-front-right"></div>
+            <div class="env-front-bottom"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal" aria-hidden="true">★</div>
+          </button>
+
+          <p id="envelope-prompt" class="envelope-prompt"></p>
+        </div>
+      </div>
+
+      <!-- 11. Flippable 2-card letter overlay -->
+      <div id="letter-overlay" class="overlay" aria-hidden="true">
+        <div class="letter-stage">
+          <div class="letter-flip-wrap">
+            <div class="letter-card" id="letter-card">
+              <!-- FRONT: Chaotic Bestie Edition -->
+              <section class="card-face card-front" aria-label="Funny New Year report">
+                <div class="card-stamp" aria-hidden="true">2027 🫧</div>
+                <span class="card-badge badge-pink" id="front-badge"></span>
+                <h2 class="card-title" id="front-title"></h2>
+                <p class="card-subtitle" id="front-subtitle"></p>
+                <ul class="report-list" id="front-bullets"></ul>
+                <p class="card-footer-note" id="front-footer-note"></p>
+                <button type="button" id="btn-flip-to-back" class="flip-pill flip-to-back"></button>
+              </section>
+
+              <!-- BACK: Heartfelt Letter -->
+              <section class="card-face card-back" aria-label="Personal New Year letter">
+                <div class="card-stamp stamp-blue" aria-hidden="true">★ 2027</div>
+                <span class="card-badge badge-blue" id="back-badge"></span>
+                <h2 class="letter-greeting" id="back-greeting"></h2>
+                <div class="letter-paragraphs" id="back-paragraphs"></div>
+                <div class="letter-signoff-block">
+                  <p id="back-signoff"></p>
+                  <p class="letter-signature" id="back-signature"></p>
+                </div>
+                <button type="button" id="btn-flip-to-front" class="flip-pill flip-to-front"></button>
+              </section>
+            </div>
+          </div>
+
+          <div class="letter-bottom-actions">
+            <button type="button" id="btn-back-to-sky" class="action-pill chaos-pill"></button>
+            <button type="button" id="btn-replay-all" class="glass-pill replay-pill"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="audio.js"></script>
+    <script src="scene.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
