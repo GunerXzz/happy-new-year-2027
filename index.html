@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body data-phase="opening">
     <div id="app">
@@ -566,6 +566,235 @@
             </button>
           </div>
 
+          <!-- HACHIWARE -->
+          <div class="character-wrap" id="wrap-hachiware">
+            <div class="speech-bubble" id="bubble-hachiware" role="status" aria-live="polite"></div>
+            <button
+              type="button"
+              class="character-btn"
+              id="char-hachiware"
+              aria-label="Tap Hachiware"
+            >
+              <svg
+                class="char-svg hachiware-svg"
+                viewBox="0 0 180 175"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="hachiSparkGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffdf0" />
+                    <stop offset="35%" stop-color="#64b5ff" stop-opacity="0.92" />
+                    <stop offset="70%" stop-color="#c49bff" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#c49bff" stop-opacity="0" />
+                  </radialGradient>
+                  <clipPath id="hachiBodyClip">
+                    <path
+                      d="M90,56 C125,56 142,81 140,113 C139,140 124,151 90,151 C56,151 41,140 40,113 C38,81 55,56 90,56 Z"
+                    />
+                  </clipPath>
+                </defs>
+
+                <!-- Soft ground shadow -->
+                <ellipse cx="90" cy="157" rx="40" ry="8.5" fill="#0d0826" opacity="0.42" />
+
+                <!-- Iconic pointed blue cat ears -->
+                <g class="ear-left">
+                  <path
+                    d="M47,79 C43,63 43,43 51,40 C58,38 69,48 77,60 Z"
+                    fill="#64b5ff"
+                    stroke="#6b557a"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M52,68 C50,58 51,48 54,47 C58,46 64,53 68,60 Z"
+                    fill="#8fd0ff"
+                    opacity="0.55"
+                  />
+                </g>
+                <g class="ear-right">
+                  <path
+                    d="M133,79 C137,63 137,43 129,40 C122,38 111,48 103,60 Z"
+                    fill="#64b5ff"
+                    stroke="#6b557a"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M128,68 C130,58 129,48 126,47 C122,46 116,53 112,60 Z"
+                    fill="#8fd0ff"
+                    opacity="0.55"
+                  />
+                </g>
+
+                <!-- Tiny stubby feet -->
+                <ellipse cx="75" cy="153" rx="10" ry="6.2" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+                <ellipse cx="105" cy="153" rx="10" ry="6.2" fill="#ffffff" stroke="#6b557a" stroke-width="3" />
+
+                <!-- Plump mochi body+head base -->
+                <path
+                  d="M90,56 C125,56 142,81 140,113 C139,140 124,151 90,151 C56,151 41,140 40,113 C38,81 55,56 90,56 Z"
+                  fill="#ffffff"
+                />
+
+                <!-- Classic Hachiware parted blue bangs clipped cleanly to head -->
+                <g clip-path="url(#hachiBodyClip)">
+                  <path
+                    d="M34,50 L146,50 L146,79 Q118,75 90,63 Q62,75 34,79 Z"
+                    fill="#64b5ff"
+                    stroke="#6b557a"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- Crisp outer body+head stroke -->
+                <path
+                  d="M90,56 C125,56 142,81 140,113 C139,140 124,151 90,151 C56,151 41,140 40,113 C38,81 55,56 90,56 Z"
+                  fill="none"
+                  stroke="#6b557a"
+                  stroke-width="3.5"
+                />
+
+                <!-- Soft lavender & cream striped scarf -->
+                <g>
+                  <path
+                    d="M54,117 C48,125 46,138 51,146 L39,143 C36,134 39,122 45,114 Z"
+                    fill="#c49bff"
+                    stroke="#6b557a"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M40,129 L51,126" stroke="#fff8fd" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M40,138 L50,135" stroke="#fff8fd" stroke-width="3.2" stroke-linecap="round" />
+                  <path
+                    d="M50,112 Q90,126 130,112 Q134,119 129,126 Q90,138 51,126 Q46,119 50,112 Z"
+                    fill="#c49bff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M67,118 L66,127" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M88,122 L88,131" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M109,119 L110,128" stroke="#fff8fd" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Left stubby arm -->
+                <ellipse
+                  cx="51"
+                  cy="128"
+                  rx="9.5"
+                  ry="7"
+                  transform="rotate(-18 51 128)"
+                  fill="#ffffff"
+                  stroke="#6b557a"
+                  stroke-width="3"
+                />
+
+                <!-- Right stubby arm + sparkler stick -->
+                <g class="sparkler-arm-hachi">
+                  <line x1="129" y1="128" x2="152" y2="94" stroke="#8a7a9e" stroke-width="2.6" stroke-linecap="round" />
+                  <g class="sparkler-glow" transform="translate(152, 94)">
+                    <circle r="22" fill="url(#hachiSparkGlow)" />
+                    <path
+                      d="M0,-12 L2,-2 L12,0 L2,2 L0,12 L-2,2 L-12,0 L-2,-2 Z"
+                      fill="#fffef2"
+                    />
+                    <circle cx="8" cy="-9" r="2.2" fill="#64b5ff" />
+                    <circle cx="-9" cy="-6" r="2" fill="#ffe066" />
+                    <circle cx="-6" cy="8" r="1.8" fill="#c49bff" />
+                  </g>
+                  <ellipse
+                    cx="129"
+                    cy="128"
+                    rx="9.5"
+                    ry="7"
+                    transform="rotate(20 129 128)"
+                    fill="#ffffff"
+                    stroke="#6b557a"
+                    stroke-width="3"
+                  />
+                </g>
+
+                <!-- Cheerful Hachiware eyebrows -->
+                <path d="M68,79 Q73,76 78,79" fill="none" stroke="#6b557a" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M102,79 Q107,76 112,79" fill="none" stroke="#6b557a" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Rosy pink oval blush cheeks -->
+                <ellipse cx="64" cy="99" rx="9" ry="5.5" fill="#ff9bd3" opacity="0.88" />
+                <ellipse cx="116" cy="99" rx="9" ry="5.5" fill="#ff9bd3" opacity="0.88" />
+
+                <!-- Normal blinking sparkly dark eyes -->
+                <g class="eyes-normal">
+                  <g class="eye-blink">
+                    <circle cx="74" cy="91" r="6.2" fill="#3a2a47" />
+                    <circle cx="72" cy="88.6" r="2.4" fill="#ffffff" />
+                    <circle cx="76" cy="93.2" r="1.1" fill="#bceaff" />
+                  </g>
+                  <g class="eye-blink">
+                    <circle cx="106" cy="91" r="6.2" fill="#3a2a47" />
+                    <circle cx="104" cy="88.6" r="2.4" fill="#ffffff" />
+                    <circle cx="108" cy="93.2" r="1.1" fill="#bceaff" />
+                  </g>
+                </g>
+
+                <!-- Happy ^ ^ eyes when tapped -->
+                <g class="eyes-happy">
+                  <path
+                    d="M67,92 Q74,83 81,92"
+                    fill="none"
+                    stroke="#3a2a47"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M99,92 Q106,83 113,92"
+                    fill="none"
+                    stroke="#3a2a47"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- Sweet cat ω smile -->
+                <path
+                  d="M83,96 Q86.5,100.5 90,96 Q93.5,100.5 97,96"
+                  fill="none"
+                  stroke="#6b557a"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Warm gold & sky-blue 2027 party hat perched above the parted bangs -->
+                <g transform="translate(90, 54) rotate(-6)">
+                  <polygon
+                    points="-17,4 0,-30 17,4"
+                    fill="#ffe066"
+                    stroke="#6b557a"
+                    stroke-width="2.9"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M-9,-9 L8,-14" stroke="#ff8fd4" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M-13,-1 L13,-3" stroke="#7fd4ff" stroke-width="3" stroke-linecap="round" />
+                  <text
+                    x="0"
+                    y="-3"
+                    text-anchor="middle"
+                    fill="#3a2a5e"
+                    font-family="Fredoka, sans-serif"
+                    font-weight="700"
+                    font-size="8.8"
+                  >
+                    2027
+                  </text>
+                  <!-- Fluffy sky-blue pom-pom -->
+                  <circle cx="0" cy="-32" r="5.6" fill="#7fd4ff" stroke="#6b557a" stroke-width="2.5" />
+                </g>
+              </svg>
+            </button>
+          </div>
+
           <!-- USAGI -->
           <div class="character-wrap" id="wrap-usagi">
             <div class="speech-bubble" id="bubble-usagi" role="status" aria-live="polite"></div>
@@ -917,9 +1146,9 @@
       </div>
     </div>
 
-    <script src="config.js?v=5"></script>
+    <script src="config.js?v=6"></script>
     <script src="audio.js"></script>
     <script src="scene.js"></script>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

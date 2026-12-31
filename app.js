@@ -50,9 +50,11 @@
 
   const btnCinna = document.getElementById("char-cinnamoroll");
   const btnChii = document.getElementById("char-chiikawa");
+  const btnHachi = document.getElementById("char-hachiware");
   const btnUsagi = document.getElementById("char-usagi");
   const bubbleCinna = document.getElementById("bubble-cinnamoroll");
   const bubbleChii = document.getElementById("bubble-chiikawa");
+  const bubbleHachi = document.getElementById("bubble-hachiware");
   const bubbleUsagi = document.getElementById("bubble-usagi");
 
   // State
@@ -67,6 +69,7 @@
   let chaosResetTimer = null;
   let cinnaLineIdx = 0;
   let chiiLineIdx = 0;
+  let hachiLineIdx = 0;
   let usagiLineIdx = 0;
   let chaosLineIdx = 0;
   const charBubbleTimers = {};
@@ -160,7 +163,7 @@
     btnSound.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
   });
 
-  /* ---------------- Tappable Cinnamoroll & Chiikawa ---------------- */
+  /* ---------------- Tappable Cinnamoroll, Chiikawa, Hachiware & Usagi ---------------- */
   function triggerCharacter(key, btn, bubbleEl, lines, color) {
     sound.unlock();
     sound.playBoing();
@@ -174,7 +177,13 @@
     scene.spawnMiniSparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.36, color, 16);
 
     const idx =
-      key === "cinna" ? cinnaLineIdx++ : key === "chii" ? chiiLineIdx++ : usagiLineIdx++;
+      key === "cinna"
+        ? cinnaLineIdx++
+        : key === "chii"
+          ? chiiLineIdx++
+          : key === "hachi"
+            ? hachiLineIdx++
+            : usagiLineIdx++;
     const line = lines[idx % lines.length] || (key === "usagi" ? "UNA!!" : "Happy 2027! ✨");
     bubbleEl.textContent = t(line);
     bubbleEl.classList.add("is-visible");
@@ -186,19 +195,23 @@
     }, 2100);
   }
 
-  function makeBothCheer(cinnaMsg, chiiMsg, usagiMsg = "UNA!!") {
+  function makeBothCheer(cinnaMsg, chiiMsg, hachiMsg = "Yay!! 💙", usagiMsg = "UNA!!") {
     bubbleCinna.textContent = cinnaMsg;
     bubbleChii.textContent = chiiMsg;
+    bubbleHachi.textContent = hachiMsg;
     bubbleUsagi.textContent = usagiMsg;
     bubbleCinna.classList.add("is-visible");
     bubbleChii.classList.add("is-visible");
+    bubbleHachi.classList.add("is-visible");
     bubbleUsagi.classList.add("is-visible");
     btnCinna.classList.add("is-jumping", "is-happy");
     btnChii.classList.add("is-jumping", "is-happy");
+    btnHachi.classList.add("is-jumping", "is-happy");
     btnUsagi.classList.add("is-jumping", "is-happy");
 
     clearTimeout(charBubbleTimers.cinna);
     clearTimeout(charBubbleTimers.chii);
+    clearTimeout(charBubbleTimers.hachi);
     clearTimeout(charBubbleTimers.usagi);
     charBubbleTimers.cinna = setTimeout(() => {
       btnCinna.classList.remove("is-happy", "is-jumping");
@@ -207,6 +220,10 @@
     charBubbleTimers.chii = setTimeout(() => {
       btnChii.classList.remove("is-happy", "is-jumping");
       bubbleChii.classList.remove("is-visible");
+    }, 1900);
+    charBubbleTimers.hachi = setTimeout(() => {
+      btnHachi.classList.remove("is-happy", "is-jumping");
+      bubbleHachi.classList.remove("is-visible");
     }, 1900);
     charBubbleTimers.usagi = setTimeout(() => {
       btnUsagi.classList.remove("is-happy", "is-jumping");
@@ -224,6 +241,12 @@
     e.stopPropagation();
     const lines = cfg.characterLines?.chiikawa || ["YAAA! 🩷"];
     triggerCharacter("chii", btnChii, bubbleChii, lines, "#ff8fd4");
+  });
+
+  btnHachi.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const lines = cfg.characterLines?.hachiware || ["It'll all work out in 2027!! 💙"];
+    triggerCharacter("hachi", btnHachi, bubbleHachi, lines, "#64b5ff");
   });
 
   btnUsagi.addEventListener("click", (e) => {
@@ -278,11 +301,11 @@
 
         releasedCount++;
         if (releasedCount === 1) {
-          makeBothCheer("Ooh, shiny! ✨", "Up up up! 🫧", "Una! ✨");
+          makeBothCheer("Ooh, shiny! ✨", "Up up up! 🫧", "So bright!! 💙", "Una! ✨");
         } else if (releasedCount === 2) {
-          makeBothCheer("One more left! 💙", "Go go go! 🩷", "UNA!! 🫧");
+          makeBothCheer("One more left! 💙", "Go go go! 🩷", "Almost there!! ✨", "UNA!! 🫧");
         } else if (releasedCount >= items.length) {
-          makeBothCheer("All three! ✨", "Waaahhh!! 🎆", "UNAAAA!! 🎆");
+          makeBothCheer("All three! ✨", "Waaahhh!! 🎆", "We did it!! 🐱", "UNAAAA!! 🎆");
           skySubprompt.textContent = "Get ready...";
           setTimeout(() => {
             if (currentPhase === "opening") openFakeout();
@@ -420,7 +443,7 @@
     btnOpenLetter.classList.toggle("hidden", !letterUnlocked);
 
     scene.launch2027Formation();
-    makeBothCheer("HAPPY 2027!! 💙", "YAAAA!! 🎆🩷", "UNAAAA!! 🎆");
+    makeBothCheer("HAPPY 2027!! 💙", "YAAAA!! 🎆🩷", "HAPPY 2027!! ✨", "UNAAAA!! 🎆");
 
     // Reveal the "Open Your Letter" button after 4 seconds (or 3 taps)
     clearTimeout(letterRevealTimer);
@@ -475,7 +498,7 @@
 
     const banners = cfg.chaosBanners || ["HAPPY 2027!! 🎉"];
     showToast(banners[chaosLineIdx++ % banners.length], 3400);
-    makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆", "UNA UNA UNAAA!! 💥");
+    makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆", "SO MANY!! ✨", "UNA UNA UNAAA!! 💥");
 
     clearTimeout(chaosResetTimer);
     chaosResetTimer = setTimeout(() => {

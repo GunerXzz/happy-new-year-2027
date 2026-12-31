@@ -284,7 +284,7 @@ body[data-phase="letter"] .sky-letter {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(6px, 2vw, 30px);
+  gap: clamp(4px, 1.5vw, 24px);
   pointer-events: none;
 }
 
@@ -319,7 +319,7 @@ body[data-phase="letter"] .sky-letter {
 }
 
 .cinna-svg {
-  width: clamp(132px, 17vw, 192px);
+  width: clamp(122px, 15.5vw, 182px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
@@ -327,15 +327,23 @@ body[data-phase="letter"] .sky-letter {
 }
 
 .chiikawa-svg {
-  width: clamp(104px, 13.5vw, 154px);
+  width: clamp(98px, 12.5vw, 148px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
   animation: idle-bob 3.2s ease-in-out infinite 0.55s;
 }
 
+.hachiware-svg {
+  width: clamp(98px, 12.5vw, 148px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
+  animation: idle-bob 3.4s ease-in-out infinite 0.3s;
+}
+
 .usagi-svg {
-  width: clamp(104px, 13.5vw, 154px);
+  width: clamp(98px, 12.5vw, 148px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(25, 12, 58, 0.36));
@@ -379,6 +387,26 @@ body[data-phase="letter"] .sky-letter {
   transform-origin: bottom center;
 }
 
+.hachiware-svg .ear-left {
+  transform-origin: 64px 66px;
+  animation: hachi-ear-left 4.6s ease-in-out infinite;
+}
+.hachiware-svg .ear-right {
+  transform-origin: 116px 66px;
+  animation: hachi-ear-right 4.6s ease-in-out infinite 0.14s;
+}
+
+@keyframes hachi-ear-left {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  89% { transform: rotate(-7deg); }
+  94% { transform: rotate(4deg); }
+}
+@keyframes hachi-ear-right {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  89% { transform: rotate(7deg); }
+  94% { transform: rotate(-4deg); }
+}
+
 .usagi-svg .ear-left {
   transform-origin: 72px 92px;
   animation: usagi-ear-left 3.6s ease-in-out infinite;
@@ -407,6 +435,9 @@ body[data-phase="letter"] .sky-letter {
 }
 .chiikawa-svg .eye-blink {
   animation-delay: 1.7s;
+}
+.hachiware-svg .eye-blink {
+  animation-delay: 2.5s;
 }
 .usagi-svg .eye-blink {
   animation-delay: 0.9s;
@@ -447,10 +478,13 @@ body.chaos-active .char-svg {
   animation: chaos-bounce 0.36s ease-in-out infinite alternate !important;
 }
 body.chaos-active .chiikawa-svg {
-  animation-delay: 0.12s !important;
+  animation-delay: 0.1s !important;
+}
+body.chaos-active .hachiware-svg {
+  animation-delay: 0.18s !important;
 }
 body.chaos-active .usagi-svg {
-  animation-delay: 0.22s !important;
+  animation-delay: 0.26s !important;
 }
 
 @keyframes chaos-bounce {
@@ -493,6 +527,22 @@ body.sparklers-on .sparkler-arm-chii .sparkler-glow {
   }
   100% {
     transform: translate(152px, 94px) scale(1.2) rotate(-10deg);
+  }
+}
+
+.sparkler-arm-hachi .sparkler-glow {
+  transform: translate(152px, 94px);
+}
+body.sparklers-on .sparkler-arm-hachi .sparkler-glow {
+  animation: sparkler-pop-hachi 0.4s ease-in-out infinite alternate 0.16s;
+}
+
+@keyframes sparkler-pop-hachi {
+  0% {
+    transform: translate(152px, 94px) scale(0.83) rotate(-9deg);
+  }
+  100% {
+    transform: translate(152px, 94px) scale(1.2) rotate(11deg);
   }
 }
 
@@ -541,6 +591,10 @@ body.sparklers-on .sparkler-arm-usagi .sparkler-glow {
   box-shadow: 0 8px 20px rgba(25, 10, 56, 0.25), 0 0 0 2.5px #7fd4ff;
 }
 
+#bubble-hachiware {
+  box-shadow: 0 8px 20px rgba(25, 10, 56, 0.25), 0 0 0 2.5px #c49bff;
+}
+
 #bubble-usagi {
   box-shadow: 0 8px 20px rgba(25, 10, 56, 0.25), 0 0 0 2.5px #ffe066;
 }
@@ -557,6 +611,10 @@ body.sparklers-on .sparkler-arm-usagi .sparkler-glow {
 
 #bubble-chiikawa::after {
   border-top-color: #7fd4ff;
+}
+
+#bubble-hachiware::after {
+  border-top-color: #c49bff;
 }
 
 #bubble-usagi::after {
@@ -1590,33 +1648,35 @@ body.sparklers-on .sparkler-arm-usagi .sparkler-glow {
 
   .characters-row {
     bottom: 22px;
-    gap: 2px;
+    gap: 0;
     width: 100%;
-    max-width: 390px;
-    padding: 0 6px;
+    max-width: 410px;
+    padding: 0 4px;
   }
 
   .cinna-svg {
-    width: 132px;
+    width: clamp(94px, 26vw, 114px);
   }
 
-  .chiikawa-svg {
-    width: 104px;
-  }
-
+  .chiikawa-svg,
+  .hachiware-svg,
   .usagi-svg {
-    width: 104px;
+    width: clamp(78px, 21.5vw, 94px);
+  }
+
+  #bubble-cinnamoroll.is-visible {
+    transform: translate(-38%, -4px) scale(1);
   }
 
   #bubble-usagi.is-visible {
-    transform: translate(-58%, -4px) scale(1);
+    transform: translate(-54%, -4px) scale(1);
   }
 
   .speech-bubble {
-    min-width: 98px;
-    max-width: 148px;
-    font-size: 0.78rem;
-    padding: 6px 10px;
+    min-width: 78px;
+    max-width: 132px;
+    font-size: 0.74rem;
+    padding: 5px 9px;
   }
 
   .wl-bubble {

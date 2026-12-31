@@ -21,7 +21,7 @@ window.NEW_YEAR_CONFIG = {
 
   // Opening screen prompts
   openingPrompt: "Tap the 3 lanterns to let go of 2026 ✨",
-  openingHint: "psst—you can tap Cinnamoroll, Chiikawa & Usagi too",
+  openingHint: "psst—you can tap Cinnamoroll, Chiikawa, Hachiware & Usagi too",
 
   // The 3 floating glowing wish lanterns
   wishLanterns: [
@@ -87,6 +87,14 @@ window.NEW_YEAR_CONFIG = {
       "is it 2027 already?!",
       "look at my sparkler!! 🩷",
       "waaahhh!!",
+    ],
+    hachiware: [
+      "it'll all work out in 2027!! 💙",
+      "waaah, look at the fireworks! ✨",
+      "glad we're all here together! 🐱",
+      "nantoka nare—!! ✨",
+      "happy new year, {friendName}!! 🎆",
+      "wait, don't leave me out!! 🫧",
     ],
     usagi: [
       "UNA!!",
