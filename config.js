@@ -14,7 +14,7 @@ window.NEW_YEAR_CONFIG = {
   friendName: "Rin",
 
   // Replace with your name / sign-off nickname
-  senderName: "Your online friend",
+  senderName: "Your goated online friend",
 
   yearFrom: "2026",
   yearTo: "2027",
@@ -97,7 +97,7 @@ window.NEW_YEAR_CONFIG = {
   letterFront: {
     badge: "CARD 1 • THE SILLY PART",
     title: "Our 2026 Recap 🫧",
-    subtitle: "for {friendName} (aka my therapist)",
+    subtitle: "for {friendName} (my therapist & motivation)",
     bullets: [
       {
         emoji: "📱",
@@ -126,7 +126,7 @@ window.NEW_YEAR_CONFIG = {
     greeting: "Hey {friendName},",
     paragraphs: [
       "Seriously though, thank you for being such a good part of my 2026. It still feels kind of crazy how someone I met online can make my day so much better just by sending a TikTok or saying something funny.",
-      "I'm really glad we became friends. Thanks for all the random conversations, the laughs, and just being someone easy to talk to whenever.",
+      "I'm really glad we became friends. Honestly, you've been like my personal therapist and a huge part of my motivation this year—thank you for always listening, keeping me going, and just being someone so easy to talk to.",
       "I hope 2027 is kind to you—filled with good days, less stress, and everything you've been hoping for. Can't wait to keep sending you random TikToks this year!",
     ],
     signoff: "Happy New Year,",
