@@ -8,133 +8,133 @@
  */
 window.NEW_YEAR_CONFIG = {
   // Browser tab title
-  pageTitle: "Happy 2027, Bestie! 🫧🎆",
+  pageTitle: "Happy New Year 2027, Rin! 🫧✨",
 
   // Replace with your friend's name or nickname
-  friendName: "Bestie",
+  friendName: "Rin",
 
   // Replace with your name / sign-off nickname
-  senderName: "Your Favorite Online Menace",
+  senderName: "Your online friend",
 
   yearFrom: "2026",
   yearTo: "2027",
 
   // Opening screen prompts
-  openingPrompt: "Tap the 3 wish lanterns to launch 2026 into orbit ✨",
-  openingHint: "psst: tap Cinnamoroll & Chiikawa on the hill too!",
+  openingPrompt: "Tap the 3 lanterns to let go of 2026 ✨",
+  openingHint: "psst—you can tap Cinnamoroll & Chiikawa too",
 
   // The 3 floating glowing wish lanterns
   wishLanterns: [
     {
-      label: "2026 Vibes",
-      toast: "Survived 2026 on pure vibes, iced drinks & late-night calls 🫧",
+      label: "Bye 2026",
+      toast: "We somehow made it through 2026 together 🫧",
     },
     {
       label: "Good Luck",
-      toast: "Manifesting unhinged good luck & zero stress in 2027 ✨",
+      toast: "Hoping 2027 treats you way better ✨",
     },
     {
-      label: "More Chaos",
-      toast: "Cheers to way more chaotic memories together in 2027 🎆",
+      label: "More Fun",
+      toast: "Here's to more late-night talks & dumb laughs in 2027 🎆",
     },
   ],
 
   // Playful fake-out modal before the countdown
   fakeout: {
-    title: "Wait—are you ACTUALLY ready for 2027, {friendName}?",
-    subtitle: "Think carefully. There is no Wi-Fi signal in 2026 anymore.",
-    yesText: "YES, SEND IT!! 🚀",
+    title: "Wait… are you actually ready for 2027, {friendName}?",
+    subtitle: "Be honest. You can't stay stuck in 2026 forever.",
+    yesText: "Yeah, let's go! 🚀",
     noStages: [
-      "no (scared)",
-      "wait don't click me",
-      "too slow!! 💨",
-      "2027 is inevitable",
-      "nice try bestie 😭",
-      "ok fine click YES ✨",
+      "nah i'm scared",
+      "hey don't click that",
+      "too slow 💨",
+      "you can't avoid 2027",
+      "just press yes already 😭",
+      "okay fine, YES ✨",
     ],
   },
 
   // Fireworks phase text
   fireworksHeadline: "Happy New Year 2027, {friendName}!",
-  fireworksSubtext: "Tap anywhere in the sky for neon fireworks ✨",
+  fireworksSubtext: "Tap anywhere in the sky to set off fireworks ✨",
   chaosButtonText: "⚡ CHAOS MODE",
-  openLetterButtonText: "💌 Open Your Letter",
+  openLetterButtonText: "💌 Open your letter",
   reopenLetterButtonText: "💌 Letter",
 
   // Random funny banners flashed when CHAOS MODE is clicked
   chaosBanners: [
-    "MAXIMUM BESTIE ENERGY 💥",
-    "WHO GAVE US THIS MANY FIREWORKS?!",
-    "CERTIFIED 2027 MENACES 🫧",
-    "CINNAMOROLL & CHIIKAWA APPROVED ✨",
-    "WIFI CONNECTION: 1000% UNHINGED 🎆",
+    "OKAY THAT'S A LOT OF FIREWORKS 💥",
+    "HAPPY 2027!! 🎉",
+    "LOUDER!! 🎆",
+    "STOP PRESSING IT (jk keep going) 🫧",
+    "WE'RE NOT SLEEPING TONIGHT ✨",
   ],
 
   // Cute/funny speech bubbles when tapping the characters
   characterLines: {
     cinnamoroll: [
-      "2027 is OUR year fr ✨",
-      "*happy ear flaps*",
-      "stay hydrated bestie 🫧",
-      "did you see that pink one?!",
-      "besties across the Wi-Fi 💙",
-      "sending cloud-sized hugs ☁️",
+      "2027 is gonna be good ✨",
+      "*wiggles ears*",
+      "don't forget to drink water 🫧",
+      "ooh look at the sky!",
+      "glad we met online 💙",
+      "sending you a big hug ☁️",
     ],
     chiikawa: [
-      "YAAA!! 🎆",
-      "no thoughts just sparklers ✨",
-      "*bouncing aggressively*",
-      "wait is it midnight already?!",
-      "2027 looks so shiny!! 🩷",
-      "waaahhh so pretty!!",
+      "YAAAY!! 🎆",
+      "so pretty!! ✨",
+      "*happy little hop*",
+      "is it 2027 already?!",
+      "look at my sparkler!! 🩷",
+      "waaahhh!!",
     ],
   },
 
   // Sealed envelope overlay prompt
-  envelopePrompt: "For {friendName} — Tap the star seal to open 💌",
+  envelopePrompt: "For {friendName} — tap the star to open 💌",
 
-  // Letter card FRONT (Funny / Chaotic Bestie Edition)
+  // Letter card FRONT (Funny / Lighthearted Recap)
   letterFront: {
-    badge: "PART 1 • CHAOTIC BESTIE EDITION",
-    title: "Official 2027 Bestie Report 🫧",
-    subtitle: "Audited by Cinnamoroll & Chiikawa",
+    badge: "CARD 1 • THE SILLY PART",
+    title: "Our 2026 Recap 🫧",
+    subtitle: "approved by Cinnamoroll & Chiikawa",
     bullets: [
       {
-        emoji: "🧠",
-        text: "Shared brain cells remaining: 1 (we pass it back and forth over DMs)",
+        emoji: "💬",
+        text: "Way too many late-night chats when we both should've been asleep",
       },
       {
-        emoji: "🌙",
-        text: "Hours spent staying up way too late talking nonsense: legally undisclosed",
+        emoji: "😂",
+        text: "Random jokes and memes that made literally zero sense to anyone else",
       },
       {
-        emoji: "💅",
-        text: "2027 mandatory goals: drink water, chase cool dreams, send even worse memes",
+        emoji: "🫧",
+        text: "2027 reminders: drink water, get some sleep, and don't be too hard on yourself",
       },
       {
-        emoji: "🏆",
-        text: "Award won: Best Online Friend Across Any Time Zone & Distance",
+        emoji: "⭐",
+        text: "Still somehow one of the best people to talk to, even through a screen",
       },
     ],
-    footerNote: "Okay okay, flip the card for the actual sappy note →",
-    flipButtonText: "Flip for the real note 💌",
+    footerNote: "Okay, flip it over for the real message →",
+    flipButtonText: "Flip the card 💌",
   },
 
   // Letter card BACK (Genuine Heartfelt Note)
   letterBack: {
-    badge: "PART 2 • OKAY FOR REAL THOUGH",
-    greeting: "Dear {friendName},",
+    badge: "CARD 2 • FOR REAL THOUGH",
+    greeting: "Hey {friendName},",
     paragraphs: [
-      "Jokes aside, thank you for being one of the absolute brightest parts of my 2026. It is honestly wild how someone on the other side of a screen can turn a totally normal or rough day into something genuinely hilarious and warm just by popping up in chat.",
-      "I’m really grateful for all our random talks, late-night laughs, shared brainrot, and quiet moments in between. Distance and screens really don’t stand a chance against a good friendship.",
-      "For 2027, I hope you get soft mornings, loud laughs, huge wins, good rest, and every good thing you’ve been quietly wishing for. I’m always in your corner cheering for you!",
+      "Seriously though, thank you for being such a good part of my 2026. It still feels kind of crazy how someone I met online can make my day so much better just by texting or hopping on to talk.",
+      "I'm really glad we became friends. Thanks for all the random conversations, the laughs, and just being someone easy to talk to whenever.",
+      "I hope 2027 is kind to you—filled with good days, less stress, and everything you've been hoping for. Can't wait to keep hanging out with you this year!",
     ],
-    signoff: "Here’s to another year of us in 2027,",
+    signoff: "Happy New Year,",
     signature: "{senderName} 💙🩷",
-    flipButtonText: "← Back to Chaos Report",
+    flipButtonText: "← Flip back",
   },
 
   // Bottom buttons inside the letter overlay
-  keepFireworksText: "🎆 Keep Launching Fireworks",
-  replayText: "↺ Replay 2027",
+  keepFireworksText: "🎆 Back to fireworks",
+  replayText: "↺ Replay",
 };

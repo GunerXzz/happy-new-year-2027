@@ -264,7 +264,7 @@
         } else if (releasedCount === 2) {
           makeBothCheer("One more left! 💙", "Go go go! 🩷");
         } else if (releasedCount >= items.length) {
-          makeBothCheer("ALL LAUNCHED!!", "WAAAHHH!! 🎆");
+          makeBothCheer("All three! ✨", "Waaahhh!! 🎆");
           skySubprompt.textContent = "Get ready...";
           setTimeout(() => {
             if (currentPhase === "opening") openFakeout();
@@ -363,8 +363,8 @@
     btnReadyNo.style.top = "";
 
     setPhase("countdown");
-    skyPrompt.textContent = "Eyes on the sky ✨";
-    skySubprompt.textContent = "Making a wish for 2027...";
+    skyPrompt.textContent = "Look up ✨";
+    skySubprompt.textContent = "Almost 2027...";
 
     countdownOverlay.classList.add("is-open");
     countdownOverlay.setAttribute("aria-hidden", "false");
@@ -416,7 +416,7 @@
     letterUnlocked = true;
     btnOpenLetter.classList.remove("hidden");
     if (currentPhase === "fireworks") {
-      showToast("A glowing lantern brought you a letter! 💌", 3200);
+      showToast("Hey, you got a letter! 💌", 3200);
     }
   }
 
@@ -457,7 +457,7 @@
 
     const banners = cfg.chaosBanners || ["MAXIMUM BESTIE ENERGY 💥"];
     showToast(banners[chaosLineIdx++ % banners.length], 3400);
-    makeBothCheer("WHOAAA!! 💥", "SO LOUD I LOVE IT!!");
+    makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆");
 
     clearTimeout(chaosResetTimer);
     chaosResetTimer = setTimeout(() => {
@@ -488,7 +488,7 @@
 
     envelopeOverlay.classList.add("is-open");
     envelopeOverlay.setAttribute("aria-hidden", "false");
-    skyPrompt.textContent = "Special Delivery 🫧";
+    skyPrompt.textContent = "A little note for you 🫧";
     skySubprompt.textContent = "";
   }
 
