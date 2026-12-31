@@ -35,7 +35,7 @@ window.NEW_YEAR_CONFIG = {
     },
     {
       label: "More Fun",
-      toast: "Here's to more late-night talks & dumb laughs in 2027 🎆",
+      toast: "Here's to sending way too many TikToks & dumb laughs in 2027 🎆",
     },
   ],
 
@@ -100,12 +100,12 @@ window.NEW_YEAR_CONFIG = {
     subtitle: "for {friendName} (aka my therapist)",
     bullets: [
       {
-        emoji: "💬",
-        text: "Way too many late-night chats & free therapy sessions when we both should've been asleep",
+        emoji: "📱",
+        text: "An unhealthy amount of TikToks sent back and forth (plus free therapy sessions)",
       },
       {
         emoji: "😂",
-        text: "Random jokes and memes that made literally zero sense to anyone else",
+        text: "Random funny talks and jokes that would make zero sense to anyone else",
       },
       {
         emoji: "🫧",
@@ -125,9 +125,9 @@ window.NEW_YEAR_CONFIG = {
     badge: "CARD 2 • FOR REAL THOUGH",
     greeting: "Hey {friendName},",
     paragraphs: [
-      "Seriously though, thank you for being such a good part of my 2026. It still feels kind of crazy how someone I met online can make my day so much better just by texting or hopping on to talk.",
+      "Seriously though, thank you for being such a good part of my 2026. It still feels kind of crazy how someone I met online can make my day so much better just by sending a TikTok or saying something funny.",
       "I'm really glad we became friends. Thanks for all the random conversations, the laughs, and just being someone easy to talk to whenever.",
-      "I hope 2027 is kind to you—filled with good days, less stress, and everything you've been hoping for. Can't wait to keep hanging out with you this year!",
+      "I hope 2027 is kind to you—filled with good days, less stress, and everything you've been hoping for. Can't wait to keep sending you random TikToks this year!",
     ],
     signoff: "Happy New Year,",
     signature: "{senderName} 💙🩷",
