@@ -49,7 +49,7 @@ window.NEW_YEAR_CONFIG = {
       "hey don't click that",
       "too slow 💨",
       "you can't avoid 2027",
-      "just press yes already 😭",
+      "just press yes, Rin 😭",
       "okay fine, YES ✨",
     ],
   },
@@ -77,7 +77,7 @@ window.NEW_YEAR_CONFIG = {
       "*wiggles ears*",
       "don't forget to drink water 🫧",
       "ooh look at the sky!",
-      "glad we met online 💙",
+      "10/10 free therapist 💙",
       "sending you a big hug ☁️",
     ],
     chiikawa: [
@@ -97,11 +97,11 @@ window.NEW_YEAR_CONFIG = {
   letterFront: {
     badge: "CARD 1 • THE SILLY PART",
     title: "Our 2026 Recap 🫧",
-    subtitle: "approved by Cinnamoroll & Chiikawa",
+    subtitle: "for {friendName} (aka my therapist)",
     bullets: [
       {
         emoji: "💬",
-        text: "Way too many late-night chats when we both should've been asleep",
+        text: "Way too many late-night chats & free therapy sessions when we both should've been asleep",
       },
       {
         emoji: "😂",

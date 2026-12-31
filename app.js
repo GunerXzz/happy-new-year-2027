@@ -6,7 +6,7 @@
   const cfg = window.NEW_YEAR_CONFIG || {};
   const t = (str) =>
     String(str || "")
-      .replaceAll("{friendName}", cfg.friendName || "Bestie")
+      .replaceAll("{friendName}", cfg.friendName || "Rin")
       .replaceAll("{senderName}", cfg.senderName || "Me");
 
   const scene = window.SceneEngine;
@@ -455,7 +455,7 @@
     appEl.classList.add("chaos-shake");
     document.body.classList.add("chaos-active");
 
-    const banners = cfg.chaosBanners || ["MAXIMUM BESTIE ENERGY 💥"];
+    const banners = cfg.chaosBanners || ["HAPPY 2027!! 🎉"];
     showToast(banners[chaosLineIdx++ % banners.length], 3400);
     makeBothCheer("WHOAAA!! 💥", "SO PRETTY!! 🎆");
 
